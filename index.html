@@ -16,7 +16,11 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px)
 body{--chk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23279aa3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");--pl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 3v14M3 10h14' stroke='%23f59a23' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");--mn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10h14' stroke='%23f59a23' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");margin:0;background:var(--bg);color:var(--tx);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;font-size:16px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 img{max-width:100%}a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.wrap {
+    width: 94%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
 section{padding:72px 0}
 .alt{background:var(--bg2)}
 h1,h2,h3{line-height:1.2;margin:0 0 .5em;letter-spacing:-.02em}
@@ -134,6 +138,170 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 .cp{border-top:1px solid rgba(255,255,255,.15);margin-top:28px;padding-top:18px;font-size:.88rem}
 .wa{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:30px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:50}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* PEMBAYARAN */
+.pay-box {
+    max-width: 800px;
+    margin: auto;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 16px;
+}
+
+.pay-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.pay-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.pay-method {
+    padding: 17px 10px;
+    border: 2px solid var(--bd);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--tx);
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+}
+
+.pay-method.active {
+    border-color: var(--teal);
+    background: var(--hero);
+}
+
+.pay-method strong {
+    display: block;
+}
+
+.pay-method small {
+    color: var(--mu);
+}
+
+.pay-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg2);
+    padding: 15px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.pay-total strong {
+    font-size: 22px;
+}
+
+.pay-note {
+    font-size: 13px;
+    color: #9a5a08;
+    background: #fff5df;
+    padding: 12px;
+    border-radius: 9px;
+}
+
+.pay-result {
+    max-width: 800px;
+    margin: 22px auto 0;
+}
+
+.pay-instruction,
+.pay-receipt {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: 15px;
+    padding: 24px;
+}
+
+.pay-demo-label {
+    display: inline-block;
+    background: #fff0d4;
+    color: #9a5a08;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.pay-qr {
+    width: 210px;
+    height: 210px;
+    margin: 20px auto;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(21, 1fr);
+    gap: 1px;
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.pay-qr span {
+    background: white;
+}
+
+.pay-qr span.dark {
+    background: #111;
+}
+
+.pay-va {
+    background: var(--bg2);
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.pay-receipt {
+    text-align: left;
+}
+
+.pay-receipt-head {
+    text-align: center;
+    border-bottom: 1px dashed var(--bd);
+    padding-bottom: 18px;
+}
+
+.pay-receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bd);
+    font-size: 14px;
+}
+
+.pay-receipt-row span {
+    color: var(--mu);
+}
+
+.pay-success {
+    color: #15803d;
+    font-weight: 800;
+}
+
+@media(max-width:600px) {
+    .pay-form-grid,
+    .pay-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .pay-box {
+        padding: 17px;
+    }
+
+    .pay-receipt-row {
+        font-size: 12px;
+    }
+}
 </style>
 </head>
 <body>
@@ -168,6 +336,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <li><a href="#layanan">Layanan</a></li>
 <li><a href="#portofolio">Portofolio</a></li>
 <li><a href="#harga">Paket Harga</a></li>
+<li><a href="#pembayaran">Pembayaran</a></li>
 <li><a href="#artikel">Artikel</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li><a class="cta" href="#kontak">Kontak</a></li>
@@ -250,16 +419,16 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <div class="pg">
 <div class="card pc"><h3>Paket Hemat</h3><p>Untuk usaha yang baru mulai.</p><div class="old"><s>Rp 399.000</s><em class="dc">Hemat 20%</em></div><div class="pr">Rp 299.000</div><span class="hs n">Hosting tidak termasuk</span>
 <ul><li>1 halaman landing page</li><li>Desain template sederhana</li><li>Tombol WhatsApp &amp; form kontak</li><li>1x revisi</li><li>Selesai ±3 hari</li></ul>
-<a class="btn s" href="#kontak" data-paket="Hemat">Pilih Hemat</a></div>
+<a class="btn s" href="#pembayaran" data-paket="Hemat">Pilih Hemat</a></div>
 <div class="card pc"><h3>Paket Standar</h3><p>Untuk usaha kecil yang berkembang.</p><div class="old"><s>Rp 599.000</s><em class="dc">Hemat 25%</em></div><div class="pr">Rp 474.000</div><span class="hs n">Hosting tidak termasuk</span>
 <ul><li>Hingga 3 halaman</li><li>Desain template responsif</li><li>Profil usaha</li><li>Tombol WhatsApp &amp; form kontak</li><li>Galeri produk/layanan</li><li>3x revisi</li><li>Selesai ±5 hari</li></ul>
-<a class="btn s" href="#kontak" data-paket="Standar">Pilih Standar</a></div>
+<a class="btn s" href="#pembayaran" data-paket="Standar">Pilih Standar</a></div>
 <div class="card pc hot"><span class="tag">Paling diminati</span><h3>Paket Pro</h3><p>Lengkap dan siap tampil profesional.</p><div class="old"><s>Rp 999.000</s><em class="dc">Hemat 30%</em></div><div class="pr">Rp 699.000</div><span class="hs y">Sudah termasuk hosting 1 tahun</span>
 <ul><li>Hingga 7 halaman</li><li>Desain custom premium</li><li>SEO on-page &amp; SSL (https)</li><li>Blog/artikel</li><li>5x revisi</li><li>Selesai ±7 hari</li></ul>
-<a class="btn p" href="#kontak" data-paket="Pro">Pilih Pro</a></div>
+<a class="btn p" href="#pembayaran" data-paket="Pro">Pilih Pro</a></div>
 <div class="card pc"><h3>Paket Bisnis</h3><p>Untuk bisnis dengan kebutuhan khusus.</p><div class="old"><s>Rp 1.599.000</s><em class="dc">Hemat 40%</em></div><div class="pr">Rp 959.400</div><span class="hs y">Sudah termasuk hosting 1 tahun</span>
 <ul><li>Halaman sesuai kebutuhan</li><li>Toko online atau sistem booking</li><li>SEO lengkap &amp; email bisnis</li><li>Perawatan gratis 3 bulan</li><li>Revisi sampai puas</li><li>Selesai ±14 hari</li></ul>
-<a class="btn s" href="#kontak" data-paket="Bisnis">Pilih Bisnis</a></div>
+<a class="btn s" href="#pembayaran" data-paket="Bisnis">Pilih Bisnis</a></div>
 </div>
 <div class="card extra">
 <h3>Biaya tambahan</h3>
@@ -275,6 +444,102 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 </table>
 </div>
 <p class="note">Harga, diskon dan biaya tambahan di atas contoh, sesuaikan dengan tarif Anda. Biaya domain (.com/.id) dihitung terpisah. Butuh fitur lain? Hubungi kami untuk penawaran khusus.</p>
+</div>
+</section>
+
+<!-- PEMBAYARAN -->
+<section class="alt" id="pembayaran">
+<div class="wrap">
+
+    <h2 style="text-align:center">Pembayaran Nexa</h2>
+
+    <p class="sub" style="text-align:center;margin-left:auto;margin-right:auto">
+        Pilih paket dan metode pembayaran untuk melihat simulasi checkout.
+    </p>
+
+    <div class="pay-box">
+
+        <form id="payForm">
+
+            <div class="pay-form-grid">
+
+                <div>
+                    <label for="payName">Nama Lengkap</label>
+                    <input type="text" id="payName"
+                           required placeholder="Masukkan nama Anda">
+                </div>
+
+                <div>
+                    <label for="payEmail">Email</label>
+                    <input type="email" id="payEmail"
+                           required placeholder="nama@email.com">
+                </div>
+
+                <div>
+                    <label for="payPhone">Nomor WhatsApp</label>
+                    <input type="tel" id="payPhone"
+                           required placeholder="08xxxxxxxxxx">
+                </div>
+
+                <div>
+                    <label for="payPackage">Pilih Paket Website</label>
+                    <select id="payPackage" required>
+                        <option value="">-- Pilih Paket --</option>
+                        <option value="Hemat">Paket Hemat - Rp299.000</option>
+                        <option value="Standar">Paket Standar - Rp474.000</option>
+                        <option value="Pro">Paket Pro - Rp699.000</option>
+                        <option value="Bisnis">Paket Bisnis - Rp959.400</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Pilih Metode Pembayaran</label>
+
+            <div class="pay-methods">
+
+                <button class="pay-method active"
+                        type="button" data-paymethod="QRIS">
+                    <strong>▦ QRIS</strong>
+                    <small>Scan kode QR</small>
+                </button>
+
+                <button class="pay-method"
+                        type="button" data-paymethod="Transfer Bank">
+                    <strong>▤ Transfer Bank</strong>
+                    <small>Virtual Account</small>
+                </button>
+
+                <button class="pay-method"
+                        type="button" data-paymethod="E-Wallet">
+                    <strong>▣ E-Wallet</strong>
+                    <small>Dompet digital</small>
+                </button>
+
+            </div>
+
+            <div class="pay-total">
+                <span>Total Pembayaran</span>
+                <strong id="payTotal">Pilih paket</strong>
+            </div>
+
+            <p class="pay-note">
+                Perhatian: Ini adalah simulasi pembayaran untuk presentasi.
+                Tidak ada uang yang ditagihkan. QRIS, nomor rekening,
+                dan Virtual Account bukan data pembayaran sungguhan.
+            </p>
+
+            <button type="submit" class="btn p"
+                    style="width:100%;margin-top:15px">
+                Buat Instruksi Pembayaran
+            </button>
+
+        </form>
+
+    </div>
+
+    <div id="payResult" class="pay-result" hidden></div>
+
 </div>
 </section>
 
@@ -309,7 +574,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <h2>Ayo mulai website Anda</h2>
 <p class="sub" style="margin-bottom:0">Isi formulir singkat ini. Pesan Anda akan terbuka di WhatsApp dan kami balas secepatnya.</p>
 <div class="ci">
-<div><b>WhatsApp</b>0858-9284-0688</div>
+<div><b>WhatsApp</b>0813-8211-424</div>
 <div><b>Email</b>halo@nexa.id</div>
 <div><b>Jam layanan</b>Senin–Sabtu, 09.00–17.00 WIB</div>
 </div>
@@ -338,7 +603,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 <a class="wa" id="wa" href="#kontak"><svg class="i" style="width:22px;height:22px"><use href="#i-chat"/></svg>Chat WhatsApp</a>
 
 <script>
-var WA="6285892840688"; // ganti dengan nomor WhatsApp Anda (format 62…, tanpa + atau 0)
+var WA="628138211424"; // ganti dengan nomor WhatsApp Anda (format 62…, tanpa + atau 0)
 var bg=document.getElementById("bg"),nv=document.getElementById("nv");
 bg.addEventListener("click",function(){var o=nv.classList.toggle("open");bg.setAttribute("aria-expanded",o)});
 nv.addEventListener("click",function(e){if(e.target.tagName==="A"){nv.classList.remove("open");bg.setAttribute("aria-expanded",false)}});
@@ -347,6 +612,351 @@ document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURICompone
 document.getElementById("cf").addEventListener("submit",function(e){e.preventDefault();
 var t="Halo Nexa, saya "+document.getElementById("n").value+". Saya tertarik dengan paket: "+document.getElementById("p").value+". "+document.getElementById("m").value;
 window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank")});
+</script>
+<script>
+// DATA HARGA PAKET
+(function() {
+
+    const prices = {
+        Hemat: 299000,
+        Standar: 474000,
+        Pro: 699000,
+        Bisnis: 959400
+    };
+
+    let selectedMethod = "QRIS";
+
+    const form = document.getElementById("payForm");
+    const packageSelect = document.getElementById("payPackage");
+    const total = document.getElementById("payTotal");
+    const result = document.getElementById("payResult");
+
+    // FORMAT RUPIAH
+    function rupiah(value) {
+        return "Rp" + Number(value).toLocaleString("id-ID");
+    }
+
+    // UPDATE TOTAL PEMBAYARAN
+    packageSelect.addEventListener("change", function() {
+        total.textContent = prices[this.value]
+            ? rupiah(prices[this.value])
+            : "Pilih paket";
+    });
+
+    // PILIH METODE PEMBAYARAN
+    document.querySelectorAll(".pay-method").forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            selectedMethod = this.dataset.paymethod;
+
+            document.querySelectorAll(".pay-method").forEach(function(item) {
+                item.classList.remove("active");
+            });
+
+            this.classList.add("active");
+        });
+
+    });
+    // OTOMATIS MEMILIH PAKET DI MENU PEMBAYARAN
+document.querySelectorAll("[data-paket]").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const packageName = button.dataset.paket;
+
+        // Daftar harga paket
+        const prices = {
+            Hemat: 299000,
+            Standar: 474000,
+            Pro: 699000,
+            Bisnis: 959400
+        };
+
+        // Mengambil elemen pembayaran
+        const packageSelect = document.getElementById("payPackage");
+        const totalPrice = document.getElementById("payTotal");
+
+        // Memilih paket secara otomatis
+        if (packageSelect && totalPrice) {
+
+            packageSelect.value = packageName;
+
+            // Mengubah total harga otomatis
+            totalPrice.textContent = "Rp" +
+                prices[packageName].toLocaleString("id-ID");
+
+        }
+
+    });
+
+});
+
+    // MEMBUAT QR ILUSTRASI
+    function createQR() {
+
+        const qr = document.createElement("div");
+        qr.className = "pay-qr";
+
+        for (let i = 0; i < 441; i++) {
+
+            const cell = document.createElement("span");
+            const x = i % 21;
+            const y = Math.floor(i / 21);
+
+            const finder =
+                (x < 7 && y < 7) ||
+                (x > 13 && y < 7) ||
+                (x < 7 && y > 13);
+
+            const dark = finder
+                ? ((x % 14 === 0 || y % 14 === 0) ||
+                   (x % 14 >= 2 && x % 14 <= 4 &&
+                    y % 14 >= 2 && y % 14 <= 4))
+                : ((i * 17 + i * i * 3) % 11 < 5);
+
+            if (dark) {
+                cell.className = "dark";
+            }
+
+            qr.appendChild(cell);
+        }
+
+        return qr;
+    }
+
+    // FORMAT TEKS AGAR AMAN DITAMPILKAN
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    // MEMBUAT INSTRUKSI PEMBAYARAN
+    form.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("payName").value.trim();
+        const email = document.getElementById("payEmail").value.trim();
+        const phone = document.getElementById("payPhone").value.trim();
+
+        const packageName = packageSelect.value;
+        const amount = prices[packageName];
+
+        if (!amount) {
+            alert("Silakan pilih paket terlebih dahulu.");
+            return;
+        }
+
+        const orderNumber =
+            "NX-" + Date.now().toString().slice(-8);
+
+        let paymentDetails = "";
+
+        if (selectedMethod === "QRIS") {
+
+            paymentDetails = `
+                <h3>Scan QRIS (Ilustrasi)</h3>
+                <div id="payQRMount"></div>
+                <p style="text-align:center">
+                    <strong>${rupiah(amount)}</strong>
+                </p>
+                <p class="pay-note">
+                    Kode QR ini hanya ilustrasi dan tidak dapat
+                    digunakan untuk pembayaran sungguhan.
+                </p>
+            `;
+
+        } else if (selectedMethod === "Transfer Bank") {
+
+            paymentDetails = `
+                <h3>Transfer Bank (Ilustrasi)</h3>
+                <p>Bank Demo Indonesia - Virtual Account</p>
+                <div class="pay-va">8808 1234 5678 9012</div>
+                <p>Atas nama: <strong>NEXA DEMO</strong></p>
+                <p>Jumlah transfer:
+                    <strong>${rupiah(amount)}</strong>
+                </p>
+                <p class="pay-note">
+                    Nomor rekening dan Virtual Account ini fiktif.
+                </p>
+            `;
+
+        } else {
+
+            paymentDetails = `
+                <h3>E-Wallet (Ilustrasi)</h3>
+                <p>Merchant: <strong>NEXA DEMO</strong></p>
+                <div class="pay-va">
+                    NEXA - ${rupiah(amount)}
+                </div>
+                <p>Metode: QRIS E-Wallet / Dompet Digital</p>
+                <p class="pay-note">
+                    Ini hanya tampilan demonstrasi.
+                    Tidak ada saldo yang dipotong.
+                </p>
+            `;
+
+        }
+
+        result.hidden = false;
+
+        result.innerHTML = `
+            <div class="pay-instruction">
+
+                <span class="pay-demo-label">
+                    MODE DEMONSTRASI - BUKAN TRANSAKSI ASLI
+                </span>
+
+                <h3 style="margin-top:15px">
+                    Instruksi Pembayaran
+                </h3>
+
+                <p>Halo, ${escapeHTML(name)}. Berikut rincian pesanan Anda.</p>
+
+                <div class="pay-receipt-row">
+                    <span>Nomor Pesanan</span>
+                    <strong>${orderNumber}</strong>
+                </div>
+
+                <div class="pay-receipt-row">
+                    <span>Email</span>
+                    <strong>${escapeHTML(email)}</strong>
+                </div>
+
+                <div class="pay-receipt-row">
+                    <span>Nomor WhatsApp</span>
+                    <strong>${escapeHTML(phone)}</strong>
+                </div>
+
+                <div class="pay-receipt-row">
+                    <span>Paket</span>
+                    <strong>${packageName}</strong>
+                </div>
+
+                <div class="pay-receipt-row">
+                    <span>Total</span>
+                    <strong>${rupiah(amount)}</strong>
+                </div>
+
+                <div class="pay-receipt-row">
+                    <span>Metode</span>
+                    <strong>${selectedMethod}</strong>
+                </div>
+
+                ${paymentDetails}
+
+                <p class="pay-note">
+                    Tekan tombol berikut untuk memperagakan
+                    status pembayaran berhasil.
+                </p>
+
+                <button class="btn p" type="button"
+                        id="payComplete">
+                    Simulasikan Pembayaran Berhasil
+                </button>
+
+            </div>
+        `;
+
+        if (selectedMethod === "QRIS") {
+            document.getElementById("payQRMount")
+                .appendChild(createQR());
+        }
+
+        result.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        // SIMULASI PEMBAYARAN BERHASIL
+        document.getElementById("payComplete")
+            .addEventListener("click", function() {
+
+                const date = new Date();
+
+                result.innerHTML = `
+                    <div class="pay-receipt" id="payReceipt">
+
+                        <div class="pay-receipt-head">
+
+                            <div style="font-size:30px;font-weight:800">
+                                NEXA.
+                            </div>
+
+                            <div class="pay-success">
+                                ✓ PEMBAYARAN BERHASIL (SIMULASI)
+                            </div>
+
+                            <p>Bukti transaksi demonstrasi</p>
+
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Nomor Pesanan</span>
+                            <strong>${orderNumber}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Nama</span>
+                            <strong>${escapeHTML(name)}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Email</span>
+                            <strong>${escapeHTML(email)}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Paket</span>
+                            <strong>${packageName}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Metode Pembayaran</span>
+                            <strong>${selectedMethod}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Tanggal</span>
+                            <strong>${date.toLocaleString("id-ID")}</strong>
+                        </div>
+
+                        <div class="pay-receipt-row">
+                            <span>Total Pembayaran</span>
+                            <strong>${rupiah(amount)}</strong>
+                        </div>
+
+                        <h3 class="pay-success"
+                            style="text-align:center;margin-top:20px">
+                            TRANSAKSI SIMULASI SELESAI
+                        </h3>
+
+                        <button class="btn p" type="button"
+                                onclick="window.print()">
+                            Cetak Bukti Pembayaran
+                        </button>
+
+                    </div>
+                `;
+
+                result.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+    });
+
+})();
 </script>
 </body>
 </html>
